@@ -18,15 +18,15 @@
 | Checkpoint | Date | Feedback recorded | Change traceable |
 |---|---|---|---|
 | CP1 - topic pitch | weeks 1.3-1.4 (Sep 2026) | yes | yes |
-| CP2 - first progress presentation | 20 Oct 2026 | no | - |
+| CP2 - first progress presentation | 20 Oct 2026 | no feedback received | - |
 | Mid-term (T1) | 2-6 Nov 2026 | - | - |
 | CP4 - second progress presentation | week 2.4 | - | - |
 | CP5 - final class presentation | week 2.7 | - | - |
 
 ### CP1 - Topic pitch
 
-**Feedback (lecturer):** in addition to my own website logs, use public datasets to compare
-my data against.
+**Feedback (lecturer):** in addition to my own website logs, use external data to compare
+my data against, for example public scanner lists and public datasets.
 
 **What I did with it:**
 
@@ -35,16 +35,17 @@ my data against.
   `docs/research_questions.md`.
 - Ran the comparison (Linear KAP-64): `analysis/public_comparison.md` and
   `analysis/public_comparison.R`.
-
-> **TODO (Peter):** check the CP1 date and the wording of the feedback against your own
-> notes from the pitch, and add anything else that was said.
+- Public scanner and crawler lists: I used the public crawler-user-agents list to check how
+  many of my bot requests it recognises (it also validates the classifier, RQ1). I did not
+  use IP-based threat lists (FireHOL, AbuseIPDB) because they need real IP addresses, which
+  conflicts with my hash-first privacy rule, and they add little over the probe-path rules.
+  Reasoning in `docs/public_datasets.md`.
 
 ### CP2 - First progress presentation
 
 Presented on 20 Oct 2026; talk script in `docs/cp2_talk_script.md`.
 
-> **TODO (Peter):** type up the CP2 feedback (who said what), then for each point: what you
-> changed and where it can be found, or why you chose not to follow it.
+No feedback was received on CP2.
 
 ### Mid-term (T1)
 
