@@ -91,6 +91,36 @@ top_values <- function(requests, column, n = 10, min_requests = 5) {
     dplyr::arrange(.data$client_class, dplyr::desc(.data$requests), .data$value)
 }
 
+#' Static public-dataset comparison for the dashboard
+#'
+#' A one-time, point-in-time snapshot (as of 22 Oct 2026) of kapsiar.sk against
+#' public datasets: the NASA-HTTP July 1995 log, Cloudflare's 2025 Year in
+#' Review / Radar figures and the crawler-user-agents list. The numbers are
+#' copied from `analysis/public_comparison.md`, which documents sources,
+#' methodology and limitations; they are deliberately not recomputed here.
+#' Update this list when that analysis is re-run.
+#'
+#' @return A named list with `automated_share`, `human_share`, `status_mix`
+#'   (a tibble of 2xx/3xx/4xx/5xx shares per group) and `note`.
+#' @export
+public_comparison_summary <- function() {
+  list(
+    automated_share = list(kapsiar_sk = 0.970, cloudflare_derived = 0.530),
+    human_share = list(kapsiar_sk = 0.014, cloudflare = 0.470),
+    status_mix = tibble::tibble(
+      group = c("kapsiar.sk (all visitors)", "kapsiar.sk (humans only)", "NASA-HTTP (July 1995)"),
+      `2xx` = c(0.148, 0.965, 0.899),
+      `3xx` = c(0.001, 0.003, 0.095),
+      `4xx` = c(0.852, 0.032, 0.006),
+      `5xx` = c(0.000, 0.000, 0.000)
+    ),
+    note = paste(
+      "Point-in-time comparison against public datasets; see",
+      "analysis/public_comparison.md for full methodology, sources and limitations."
+    )
+  )
+}
+
 #' Write the dashboard aggregates to a JSON file
 #'
 #' @inheritParams top_values
@@ -111,7 +141,8 @@ export_dashboard_json <- function(requests, path, top_n = 10, min_requests = 5) 
     status_daily = status_by_period(requests, "day"),
     top_paths = top_values(requests, "path", top_n, min_requests),
     top_user_agents = top_values(requests, "user_agent", top_n, min_requests),
-    top_referrers = top_values(requests, "referer", top_n, min_requests)
+    top_referrers = top_values(requests, "referer", top_n, min_requests),
+    comparison = public_comparison_summary()
   )
   dir.create(dirname(path), recursive = TRUE, showWarnings = FALSE)
   jsonlite::write_json(

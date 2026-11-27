@@ -67,11 +67,25 @@ test_that("export_dashboard_json writes aggregates only", {
 
   expect_named(out, c(
     "generated_at", "from", "to", "totals", "daily", "status_daily",
-    "top_paths", "top_user_agents", "top_referrers"
+    "top_paths", "top_user_agents", "top_referrers", "comparison"
   ))
   expect_equal(out$from, "2026-10-01T10:05:00Z")
   expect_equal(sum(out$totals$requests), 6)
   expect_equal(nrow(out$daily), 4)
   expect_false(grepl("ip_hash", text, fixed = TRUE))
   expect_false(grepl("203.0.113.9", text, fixed = TRUE))
+})
+
+test_that("export_dashboard_json carries the static public comparison", {
+  path <- withr::local_tempfile(fileext = ".json")
+  export_dashboard_json(agg_requests(), path, min_requests = 1)
+  cmp <- jsonlite::fromJSON(path)$comparison
+
+  expect_named(cmp, c("automated_share", "human_share", "status_mix", "note"))
+  expect_equal(cmp$automated_share$kapsiar_sk, 0.970)
+  expect_equal(cmp$human_share$cloudflare, 0.470)
+  expect_equal(nrow(cmp$status_mix), 3)
+  expect_named(cmp$status_mix, c("group", "2xx", "3xx", "4xx", "5xx"))
+  expect_equal(cmp$status_mix$group[[3]], "NASA-HTTP (July 1995)")
+  expect_true(all(abs(rowSums(cmp$status_mix[, -1]) - 1) < 0.01))
 })
