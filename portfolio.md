@@ -19,9 +19,9 @@
 |---|---|---|---|
 | CP1 - topic pitch | weeks 1.3-1.4 (Sep 2026) | yes | yes |
 | CP2 - first progress presentation | 20 Oct 2026 | no feedback received | - |
-| Mid-term (T1) | 2-6 Nov 2026 | - | - |
-| CP4 - second progress presentation | week 2.4 | - | - |
-| CP5 - final class presentation | week 2.7 | - | - |
+| Mid-term (T1) | 2-6 Nov 2026 | TODO (Peter) | TODO (Peter) |
+| CP4 - second progress presentation | week 2.4 (30 Nov-4 Dec 2026) | TODO (Peter) | TODO (Peter) |
+| CP5 - final class presentation | week 2.7 (4-8 Jan 2027) | not yet held | - |
 
 ### CP1 - Topic pitch
 
@@ -49,4 +49,18 @@ No feedback was received on CP2.
 
 ### Mid-term (T1)
 
-To be filled in after the mid-term session (2-6 Nov 2026).
+> **TODO (Peter):** type up the feedback received during the mid-term check (2-6 Nov
+> 2026) and what was done with it, same format as CP1 above.
+
+### CP4 - Second progress presentation
+
+Presented in week 2.4 (30 Nov - 4 Dec 2026).
+
+> **TODO (Peter):** type up the feedback received (or, if none, note that explicitly as
+> with CP2) and what was done with it.
+
+### CP5 - Final class presentation
+
+Scheduled for week 2.7 (4-8 Jan 2027); not yet held.
+
+> **TODO (Peter):** fill in after the session.
